@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EED473 · Computer Vision Lab</title>
+<link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-badge">CV</span>
+      <div>
+        <div class="logo-title">Computer Vision Lab</div>
+        <div class="logo-sub">EED473 · Term Project</div>
+      </div>
+    </div>
+    <nav class="header-nav">
+      <a href="#single">Single Image</a>
+      <a href="#dual">Dual Image</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Interactive Algorithm Explorer</div>
+    <h1 class="hero-title">See How Machines<br/><em>Understand Images</em></h1>
+    <p class="hero-desc">
+      Upload images and apply segmentation, edge detection, feature matching, and stereo depth algorithms.
+    </p>
+    <div class="hero-pills">
+      <span class="pill">K-Means</span>
+      <span class="pill">Mean Shift</span>
+      <span class="pill">Gaussian Pyramid</span>
+      <span class="pill">Canny</span>
+      <span class="pill">Harris</span>
+      <span class="pill">ORB</span>
+      <span class="pill">Stereo Depth</span>
+    </div>
+    <a href="#single" class="btn-hero">Start Experimenting ↓</a>
+  </div>
+</section>
+
+<section class="section" id="single">
+  <div class="section-label">01 — Single Image Algorithms</div>
+  <h2 class="section-title">Upload One Image</h2>
+  <p class="section-desc">Apply five Computer Vision algorithms to the same image.</p>
+
+  <div class="upload-zone" id="singleUploadZone">
+    <input type="file" id="singleFile" accept="image/*" hidden/>
+    <div class="upload-icon">⊞</div>
+    <div class="upload-text">Drop an image here or <span class="upload-link" onclick="document.getElementById('singleFile').click()">browse</span></div>
+    <div class="upload-hint">PNG · JPG · BMP · up to 16 MB</div>
+    <div class="upload-preview" id="singlePreview" style="display:none">
+      <img id="singlePreviewImg" src="" alt="preview"/>
+      <div class="upload-meta" id="singleMeta"></div>
+    </div>
+  </div>
+
+  <div class="algo-grid" id="singleAlgos" style="display:none">
+
+    <div class="algo-card" data-algo="kmeans">
+      <div class="card-header"><div class="card-num">01</div><div><div class="card-title">K-Means Segmentation</div><div class="card-tag">Clustering</div></div></div>
+      <p class="card-desc">Segments the image into K color clusters.</p>
+      <div class="card-params">
+        <label>K <input type="range" id="kmeansK" min="2" max="12" value="4" oninput="document.getElementById('kmeansKVal').textContent=this.value"/> <span id="kmeansKVal">4</span></label>
+      </div>
+      <button class="btn-run" onclick="runSingle('kmeans')">Run K-Means</button>
+      <div class="card-result" id="result-kmeans" style="display:none"><div class="result-img-wrap"><img class="result-img" id="img-kmeans"/></div><div class="result-stats" id="stats-kmeans"></div><a class="btn-dl" id="dl-kmeans" href="#" download>⬇ Download Result</a></div>
+      <div class="card-loader" id="loader-kmeans" style="display:none"><div class="spinner"></div><span>Processing…</span></div>
+      <div class="card-error" id="error-kmeans" style="display:none"></div>
+    </div>
+
+    <div class="algo-card" data-algo="meanshift">
+      <div class="card-header"><div class="card-num">02</div><div><div class="card-title">Mean-Shift Segmentation</div><div class="card-tag">Density-Based</div></div></div>
+      <p class="card-desc">Segments the image using Mean Shift clustering.</p>
+      <div class="card-params">
+        <label>sp <input type="range" id="msSp" min="5" max="50" value="20" oninput="document.getElementById('msSpVal').textContent=this.value"/> <span id="msSpVal">20</span></label>
+        <label>sr <input type="range" id="msSr" min="10" max="80" value="40" oninput="document.getElementById('msSrVal').textContent=this.value"/> <span id="msSrVal">40</span></label>
+      </div>
+      <button class="btn-run" onclick="runSingle('meanshift')">Run Mean-Shift</button>
+      <div class="card-result" id="result-meanshift" style="display:none"><div class="result-img-wrap"><img class="result-img" id="img-meanshift"/></div><div class="result-stats" id="stats-meanshift"></div><a class="btn-dl" id="dl-meanshift" href="#" download>⬇ Download Result</a></div>
+      <div class="card-loader" id="loader-meanshift" style="display:none"><div class="spinner"></div><span>Processing…</span></div>
+      <div class="card-error" id="error-meanshift" style="display:none"></div>
+    </div>
+
+    <div class="algo-card" data-algo="pyramid">
+      <div class="card-header"><div class="card-num">03</div><div><div class="card-title">Gaussian Pyramid</div><div class="card-tag">Multi-Scale</div></div></div>
+      <p class="card-desc">Creates multiple downsampled levels of the image.</p>
+      <div class="card-params">
+        <label>Levels <input type="range" id="pyrLevels" min="2" max="7" value="5" oninput="document.getElementById('pyrLevelsVal').textContent=this.value"/> <span id="pyrLevelsVal">5</span></label>
+      </div>
+      <button class="btn-run" onclick="runSingle('pyramid')">Build Pyramid</button>
+      <div class="card-result" id="result-pyramid" style="display:none"><div class="result-img-wrap"><img class="result-img" id="img-pyramid"/></div><div class="result-stats" id="stats-pyramid"></div><a class="btn-dl" id="dl-pyramid" href="#" download>⬇ Download Result</a></div>
+      <div class="card-loader" id="loader-pyramid" style="display:none"><div class="spinner"></div><span>Processing…</span></div>
+      <div class="card-error" id="error-pyramid" style="display:none"></div>
+    </div>
+
+    <div class="algo-card" data-algo="canny">
+      <div class="card-header"><div class="card-num">04</div><div><div class="card-title">Canny Edge Detection</div><div class="card-tag">Edges</div></div></div>
+      <p class="card-desc">Detects edges and object boundaries.</p>
+      <button class="btn-run" onclick="runSingle('canny')">Detect Edges</button>
+      <div class="card-result" id="result-canny" style="display:none"><div class="result-img-wrap"><img class="result-img" id="img-canny"/></div><div class="result-stats" id="stats-canny"></div><a class="btn-dl" id="dl-canny" href="#" download>⬇ Download Result</a></div>
+      <div class="card-loader" id="loader-canny" style="display:none"><div class="spinner"></div><span>Processing…</span></div>
+      <div class="card-error" id="error-canny" style="display:none"></div>
+    </div>
+
+    <div class="algo-card" data-algo="harris">
+      <div class="card-header"><div class="card-num">05</div><div><div class="card-title">Harris Corner Detection</div><div class="card-tag">Corners</div></div></div>
+      <p class="card-desc">Detects corner points in the image.</p>
+      <button class="btn-run" onclick="runSingle('harris')">Detect Corners</button>
+      <div class="card-result" id="result-harris" style="display:none"><div class="result-img-wrap"><img class="result-img" id="img-harris"/></div><div class="result-stats" id="stats-harris"></div><a class="btn-dl" id="dl-harris" href="#" download>⬇ Download Result</a></div>
+      <div class="card-loader" id="loader-harris" style="display:none"><div class="spinner"></div><span>Processing…</span></div>
+      <div class="card-error" id="error-harris" style="display:none"></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section section-alt" id="dual">
+  <div class="section-label">02 — Dual Image Algorithms</div>
+  <h2 class="section-title">Upload Two Images</h2>
+  <p class="section-desc">Use two images for feature matching and stereo depth estimation.</p>
+
+  <div class="dual-upload-row">
+    <div class="upload-zone half" id="dualUploadZone1">
+      <input type="file" id="dualFile1" accept="image/*" hidden/>
+      <div class="upload-icon">①</div>
+      <div class="upload-text">Image 1 <span class="upload-link" onclick="document.getElementById('dualFile1').click()">Browse</span></div>
+      <div class="upload-preview" id="dualPreview1" style="display:none"><img id="dualPreviewImg1"/><div class="upload-meta" id="dualMeta1"></div></div>
+    </div>
+
+    <div class="upload-zone half" id="dualUploadZone2">
+      <input type="file" id="dualFile2" accept="image/*" hidden/>
+      <div class="upload-icon">②</div>
+      <div class="upload-text">Image 2 <span class="upload-link" onclick="document.getElementById('dualFile2').click()">Browse</span></div>
+      <div class="upload-preview" id="dualPreview2" style="display:none"><img id="dualPreviewImg2"/><div class="upload-meta" id="dualMeta2"></div></div>
+    </div>
+  </div>
+
+  <div class="algo-grid dual-grid" id="dualAlgos" style="display:none">
+
+    <div class="algo-card" data-algo="orb">
+      <div class="card-header"><div class="card-num">06</div><div><div class="card-title">ORB Feature Matching</div><div class="card-tag">Object Recognition</div></div></div>
+      <p class="card-desc">Detects and matches feature points between two images.</p>
+      <button class="btn-run" onclick="runDual('orb')">Match Features</button>
+      <div class="card-result" id="result-orb" style="display:none"><div class="result-img-wrap"><img class="result-img" id="img-orb"/></div><div class="result-stats" id="stats-orb"></div><a class="btn-dl" id="dl-orb" href="#" download>⬇ Download Result</a></div>
+      <div class="card-loader" id="loader-orb" style="display:none"><div class="spinner"></div><span>Processing…</span></div>
+      <div class="card-error" id="error-orb" style="display:none"></div>
+    </div>
+
+    <div class="algo-card" data-algo="stereo">
+      <div class="card-header"><div class="card-num">07</div><div><div class="card-title">Stereo Depth Estimation</div><div class="card-tag">3D Reconstruction</div></div></div>
+      <p class="card-desc">Computes disparity and estimated depth from two stereo images.</p>
+      <button class="btn-run" onclick="runDual('stereo')">Estimate Depth</button>
+      <div class="card-result" id="result-stereo" style="display:none"><div class="result-img-wrap"><img class="result-img" id="img-stereo"/></div><div class="result-stats" id="stats-stereo"></div><a class="btn-dl" id="dl-stereo" href="#" download>⬇ Download Result</a></div>
+      <div class="card-loader" id="loader-stereo" style="display:none"><div class="spinner"></div><span>Processing…</span></div>
+      <div class="card-error" id="error-stereo" style="display:none"></div>
+    </div>
+
+  </div>
+
+  <div class="dual-prompt" id="dualPrompt">
+    <div class="dual-prompt-icon">↑</div>
+    <div>Upload both images above to unlock the algorithms.</div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="section-label">03 — About</div>
+  <h2 class="section-title">Algorithm Reference</h2>
+  <div class="ref-grid">
+    <div class="ref-card"><div class="ref-num">K-Means</div><p>Partitions pixels into K clusters. K=4 is required in the project.</p></div>
+    <div class="ref-card"><div class="ref-num">Mean Shift</div><p>Finds natural clusters without specifying K.</p></div>
+    <div class="ref-card"><div class="ref-num">Gaussian Pyramid</div><p>Builds multi-scale versions of the image.</p></div>
+    <div class="ref-card"><div class="ref-num">Canny</div><p>Detects strong image edges.</p></div>
+    <div class="ref-card"><div class="ref-num">Harris</div><p>Detects image corners.</p></div>
+    <div class="ref-card"><div class="ref-num">ORB</div><p>Detects and matches features for object recognition.</p></div>
+    <div class="ref-card"><div class="ref-num">Stereo Depth</div><p>Uses disparity to estimate scene depth.</p></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>EED473 Computer Vision — Term Project</div>
+    <div class="footer-tech">Flask · OpenCV · NumPy · Matplotlib</div>
+  </div>
+</footer>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>

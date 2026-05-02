@@ -1,0 +1,57 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#070b14;color:#e5eefc;line-height:1.6}
+a{color:#38bdf8}
+.site-header{background:#0f172a;border-bottom:1px solid #1e293b;position:sticky;top:0;z-index:10}
+.header-inner{max-width:1200px;margin:auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;gap:12px;align-items:center}
+.logo-badge{background:#38bdf8;color:#020617;font-weight:bold;padding:10px;border-radius:10px}
+.logo-title{font-size:18px;font-weight:bold}
+.logo-sub{font-size:12px;color:#94a3b8}
+.header-nav a{margin-left:16px;text-decoration:none;color:#cbd5e1}
+.hero{padding:70px 24px;text-align:center;background:linear-gradient(135deg,#0f172a,#020617)}
+.hero-title{font-size:48px;line-height:1.1;margin-bottom:18px}
+.hero-title em{color:#38bdf8}
+.hero-desc{color:#cbd5e1;max-width:720px;margin:0 auto 20px}
+.hero-pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.pill{border:1px solid #334155;border-radius:20px;padding:6px 12px;color:#cbd5e1;background:#111827}
+.btn-hero,.btn-run,.btn-dl{display:inline-block;background:#2563eb;color:white;border:0;border-radius:10px;padding:10px 18px;text-decoration:none;cursor:pointer;font-weight:bold}
+.btn-run:hover,.btn-hero:hover{background:#1d4ed8}
+.section{max-width:1200px;margin:auto;padding:50px 24px}
+.section-alt{background:#0b1120;max-width:100%;padding:50px 24px}
+.section-alt>*{max-width:1200px;margin-left:auto;margin-right:auto}
+.section-label{color:#38bdf8;font-size:13px;text-transform:uppercase;margin-bottom:8px}
+.section-title{font-size:32px;margin-bottom:8px}
+.section-desc{color:#cbd5e1;margin-bottom:22px}
+.upload-zone{border:2px dashed #334155;background:#111827;border-radius:18px;padding:30px;text-align:center;margin:20px 0;cursor:pointer}
+.upload-zone:hover{border-color:#38bdf8;background:#0f172a}
+.upload-icon{font-size:34px;color:#38bdf8;margin-bottom:8px}
+.upload-link{color:#38bdf8;text-decoration:underline;cursor:pointer}
+.upload-hint,.upload-meta{color:#94a3b8;font-size:13px}
+.upload-preview{margin-top:15px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.upload-preview img{max-width:100%;max-height:220px;border-radius:12px;border:1px solid #334155}
+.algo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-top:25px}
+.algo-card{background:#111827;border:1px solid #1e293b;border-radius:18px;padding:22px}
+.card-header{display:flex;gap:12px;margin-bottom:12px}
+.card-num{font-size:28px;color:#334155;font-weight:bold}
+.card-title{font-size:19px;font-weight:bold}
+.card-tag{display:inline-block;color:#38bdf8;font-size:12px;margin-top:3px}
+.card-desc{color:#cbd5e1;margin:12px 0}
+.card-params label{display:block;margin:8px 0;color:#cbd5e1}
+.card-params input{width:70%}
+.card-result{margin-top:15px}
+.result-img-wrap{background:#020617;border:1px solid #334155;border-radius:12px;overflow:hidden;margin-bottom:12px}
+.result-img{width:100%;display:block}
+.result-stats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.stat-chip{background:#020617;border:1px solid #334155;border-radius:8px;padding:5px 8px;font-size:12px;color:#cbd5e1}
+.card-loader{margin-top:12px;color:#38bdf8}
+.spinner{display:inline-block;width:16px;height:16px;border:2px solid #334155;border-top-color:#38bdf8;border-radius:50%;animation:spin .7s linear infinite;margin-right:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.card-error{margin-top:12px;background:#450a0a;color:#fecaca;border:1px solid #ef4444;border-radius:8px;padding:10px}
+.dual-upload-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.dual-prompt{text-align:center;border:1px dashed #334155;border-radius:14px;padding:25px;color:#94a3b8}
+.ref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.ref-card{background:#111827;border:1px solid #1e293b;border-radius:14px;padding:18px}
+.ref-num{color:#38bdf8;font-weight:bold;margin-bottom:8px}
+.ref-card p{color:#cbd5e1}
+.site-footer{text-align:center;padding:25px;color:#94a3b8;border-top:1px solid #1e293b}
+@media(max-width:700px){.dual-upload-row{grid-template-columns:1fr}.hero-title{font-size:36px}.header-inner{display:block}.header-nav a{margin-left:0;margin-right:10px}}
